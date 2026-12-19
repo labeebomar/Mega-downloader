@@ -794,6 +794,7 @@ async def worker_loop():
 
 @app.on_message(filters.command("start"))
 async def start_cmd(c: Client, m: Message):
+      logger.info(f"START COMMAND RECEIVED from user {message.from_user.id}")
     await m.reply_text(
         "👋 <b>Mega → Telegram Bot</b>\n\n"
         "Send me a Mega.nz link and I'll download it and upload it here.\n\n"
