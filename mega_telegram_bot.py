@@ -791,7 +791,13 @@ async def worker_loop():
 # =====================================================================
 # BOT HANDLERS
 # =====================================================================
-
+@app.on_message(group=-1)
+async def debug_messages(client, message):
+    logger.info(
+        f"TELEGRAM MESSAGE RECEIVED: "
+        f"chat_id={message.chat.id}, "
+        f"text={message.text}"
+    )
 @app.on_message(filters.command("start"))
 async def start_cmd(client, m):
     logger.info(f"START COMMAND RECEIVED from user {m.from_user.id}")
