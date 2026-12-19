@@ -794,15 +794,14 @@ async def worker_loop():
 
 @app.on_message(filters.command("start"))
 async def start_cmd(client, m):
-logger.info(f"START COMMAND RECEIVED from user {m.from_user.id}")
-
-await m.reply_text(
-    "👋 <b>Mega → Telegram Bot</b>\n\n"
-    "Send me a Mega.nz link and I'll download it and upload it here.\n\n"
-    "<b>Commands:</b>\n"
-    "/tasks — show all running tasks\n"
-    "/cancel <code>&lt;task_id&gt;</code> — cancel a task\n"
-)
+    logger.info(f"START COMMAND RECEIVED from user {m.from_user.id}")
+    await m.reply_text(
+        "👋 <b>Mega → Telegram Bot</b>\n\n"
+        "Send me a Mega.nz link and I'll download it and upload it here.\n\n"
+        "<b>Commands:</b>\n"
+        "/tasks — show all running tasks\n"
+        "/cancel <code>&lt;task_id&gt;</code> — cancel a task\n"
+    )
 @app.on_message(filters.command("tasks"))
 async def tasks_cmd(c: Client, m: Message):
     tasks = task_manager.all_tasks()
