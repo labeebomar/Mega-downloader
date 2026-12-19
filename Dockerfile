@@ -44,6 +44,4 @@ RUN useradd -m -d /home/botuser botuser \
 USER botuser
 ENV HOME=/home/botuser
 
-VOLUME ["/app/downloads"]
-
 CMD ["python3", "mega_telegram_bot.py"]
